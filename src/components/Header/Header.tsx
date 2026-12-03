@@ -1,5 +1,5 @@
-import type { ComponentPropsWithoutRef } from 'react'
 import clsx from 'clsx'
+import { type ComponentPropsWithoutRef, useMemo } from 'react'
 import { OutlineBell } from '@/assets'
 import { ActionMenu, type ActionMenuItem, type ActionMenuLinkTag } from '@/components/ActionMenu'
 import { Button } from '@/components/Button'
@@ -44,20 +44,22 @@ export const Header = ({
   const notificationAccessibleLabel =
     notificationCount > 0 ? `${notificationLabel}, ${notificationCount} unread` : notificationLabel
 
-  const mobileMenuItems = isAuthenticated
-    ? (mobileAuthenticatedMenuItems ?? [])
-    : [
-        {
-          id: 'log-in',
-          label: logInLabel,
-          onSelect: onLogInClick,
-        },
-        {
-          id: 'sign-up',
-          label: signUpLabel,
-          onSelect: onSignUpClick,
-        },
-      ]
+  const mobileMenuItems = useMemo<ActionMenuItem[]>(() => {
+    if (isAuthenticated) {
+      return mobileAuthenticatedMenuItems ?? []
+    }
+    return [
+      { id: 'log-in', label: logInLabel, onSelect: onLogInClick },
+      { id: 'sign-up', label: signUpLabel, onSelect: onSignUpClick },
+    ]
+  }, [
+    isAuthenticated,
+    mobileAuthenticatedMenuItems,
+    logInLabel,
+    signUpLabel,
+    onLogInClick,
+    onSignUpClick,
+  ])
 
   return (
     <header className={clsx(s.header, className)} {...props}>
