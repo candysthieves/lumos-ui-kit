@@ -89,7 +89,7 @@ export const Header = ({
             <div className={s.authActions}>
               <Button
                 type={'button'}
-                variant={'text'}
+                variant={showSignUpButton ? 'text' : 'primary'}
                 style={{ minWidth: '6.25rem' }}
                 onClick={onLogInClick}
               >

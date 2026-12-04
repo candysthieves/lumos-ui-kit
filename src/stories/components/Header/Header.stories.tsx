@@ -156,3 +156,28 @@ export const NotificationsHidden: Story = {
     },
   },
 }
+
+export const SignUpButtonHidden: Story = {
+  args: {
+    brandName: 'Lumos',
+    isAuthenticated: false,
+    logoHref: '/',
+    mobileAuthenticatedMenuItems: profileMenuItems,
+    mobileMenuLabel: 'Open menu',
+    notificationCount: 3,
+    notificationLabel: 'Notifications',
+    showNotifications: false,
+    showSignUpButton: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`showNotifications={false}` hides the bell icon even for an authorized user — the profile burger menu remains accessible',
+      },
+    },
+    viewport: {
+      defaultViewport: 'tablet',
+    },
+  },
+}
