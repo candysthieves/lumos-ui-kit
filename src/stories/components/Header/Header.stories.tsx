@@ -57,6 +57,10 @@ const meta = {
       control: 'boolean',
       description: 'Show Notifications Bell icon. Active only for authorized users.',
     },
+    showSignUpButton: {
+      control: 'boolean',
+      description: 'Show Sign up button for unauthorized users.',
+    },
   },
 } satisfies Meta<typeof Header>
 
