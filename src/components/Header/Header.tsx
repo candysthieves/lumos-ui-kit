@@ -1,5 +1,5 @@
-import type { ComponentPropsWithoutRef } from 'react'
 import clsx from 'clsx'
+import { type ComponentPropsWithoutRef, useMemo } from 'react'
 import { OutlineBell } from '@/assets'
 import { ActionMenu, type ActionMenuItem, type ActionMenuLinkTag } from '@/components/ActionMenu'
 import { Button } from '@/components/Button'
@@ -19,13 +19,14 @@ export type HeaderProps = {
   onNotificationClick?: () => void
   onSignUpClick?: () => void
   signUpLabel?: string
+  showNotifications?: boolean
   linkTag?: ActionMenuLinkTag
 } & Omit<ComponentPropsWithoutRef<'header'>, 'children'>
 
 export const Header = ({
   brandName = 'Lumos',
   className,
-  isAuthenticated = true,
+  isAuthenticated = false,
   logoHref = '/',
   logInLabel = 'Log in',
   mobileAuthenticatedMenuItems,
@@ -36,27 +37,29 @@ export const Header = ({
   onNotificationClick,
   onSignUpClick,
   signUpLabel = 'Sign up',
+  showNotifications = true,
   linkTag: LinkTag = 'a',
   ...props
 }: HeaderProps) => {
   const notificationAccessibleLabel =
     notificationCount > 0 ? `${notificationLabel}, ${notificationCount} unread` : notificationLabel
 
-  const mobileAuthMenuItems: ActionMenuItem[] = [
-    {
-      id: 'log-in',
-      label: logInLabel,
-      onSelect: onLogInClick,
-    },
-    {
-      id: 'sign-up',
-      label: signUpLabel,
-      onSelect: onSignUpClick,
-    },
-  ]
-  const mobileMenuItems = isAuthenticated
-    ? (mobileAuthenticatedMenuItems ?? [])
-    : mobileAuthMenuItems
+  const mobileMenuItems = useMemo<ActionMenuItem[]>(() => {
+    if (isAuthenticated) {
+      return mobileAuthenticatedMenuItems ?? []
+    }
+    return [
+      { id: 'log-in', label: logInLabel, onSelect: onLogInClick },
+      { id: 'sign-up', label: signUpLabel, onSelect: onSignUpClick },
+    ]
+  }, [
+    isAuthenticated,
+    mobileAuthenticatedMenuItems,
+    logInLabel,
+    signUpLabel,
+    onLogInClick,
+    onSignUpClick,
+  ])
 
   return (
     <header className={clsx(s.header, className)} {...props}>
@@ -68,7 +71,7 @@ export const Header = ({
         </Typography>
 
         <div className={s.actions}>
-          {isAuthenticated && (
+          {isAuthenticated && showNotifications && (
             <Button
               type={'button'}
               variant={'text'}
