@@ -20,6 +20,7 @@ export type HeaderProps = {
   onSignUpClick?: () => void
   signUpLabel?: string
   showNotifications?: boolean
+  showSignUpButton?: boolean
   linkTag?: ActionMenuLinkTag
 } & Omit<ComponentPropsWithoutRef<'header'>, 'children'>
 
@@ -38,6 +39,7 @@ export const Header = ({
   onSignUpClick,
   signUpLabel = 'Sign up',
   showNotifications = true,
+  showSignUpButton = true,
   linkTag: LinkTag = 'a',
   ...props
 }: HeaderProps) => {
@@ -71,7 +73,7 @@ export const Header = ({
         </Typography>
 
         <div className={s.actions}>
-          {isAuthenticated && showNotifications && (
+          {showNotifications && isAuthenticated && (
             <Button
               type={'button'}
               variant={'text'}
@@ -87,20 +89,22 @@ export const Header = ({
             <div className={s.authActions}>
               <Button
                 type={'button'}
-                variant={'text'}
+                variant={showSignUpButton ? 'text' : 'primary'}
                 style={{ minWidth: '6.25rem' }}
                 onClick={onLogInClick}
               >
                 {logInLabel}
               </Button>
-              <Button
-                type={'button'}
-                variant={'primary'}
-                style={{ minWidth: '6.25rem' }}
-                onClick={onSignUpClick}
-              >
-                {signUpLabel}
-              </Button>
+              {showSignUpButton && (
+                <Button
+                  type={'button'}
+                  variant={'primary'}
+                  style={{ minWidth: '6.25rem' }}
+                  onClick={onSignUpClick}
+                >
+                  {signUpLabel}
+                </Button>
+              )}
             </div>
           )}
 
