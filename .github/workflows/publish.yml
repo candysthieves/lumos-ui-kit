@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - dev
-      - feature/SCRUM-55-create-pagination
+      - SCRUM-214-hide-notification-bell-in-header
 
   pull_request:
     branches:

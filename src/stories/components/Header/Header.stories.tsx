@@ -57,6 +57,10 @@ const meta = {
       control: 'boolean',
       description: 'Show Notifications Bell icon. Active only for authorized users.',
     },
+    showSignUpButton: {
+      control: 'boolean',
+      description: 'Show Sign up button for unauthorized users.',
+    },
   },
 } satisfies Meta<typeof Header>
 
@@ -143,6 +147,31 @@ export const NotificationsHidden: Story = {
     notificationCount: 3,
     notificationLabel: 'Notifications',
     showNotifications: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`showNotifications={false}` hides the bell icon even for an authorized user — the profile burger menu remains accessible',
+      },
+    },
+    viewport: {
+      defaultViewport: 'tablet',
+    },
+  },
+}
+
+export const SignUpButtonHidden: Story = {
+  args: {
+    brandName: 'Lumos',
+    isAuthenticated: false,
+    logoHref: '/',
+    mobileAuthenticatedMenuItems: profileMenuItems,
+    mobileMenuLabel: 'Open menu',
+    notificationCount: 3,
+    notificationLabel: 'Notifications',
+    showNotifications: false,
+    showSignUpButton: false,
   },
   parameters: {
     docs: {
