@@ -81,4 +81,4 @@ Specific procedures and documentation for concrete task types live in `./agent-d
 
 ## Storybook Content Rules
 
-- Header stories must use `Lumos` as the default `brandName`; do not use third-party product names as stand-ins for the Lumos brand.
+- Header and HeaderSuperAdmin stories must use `Lumos` as the default `brandName`; do not use third-party product names as stand-ins for the Lumos brand.
