@@ -157,6 +157,7 @@ export const NotAuthorized: Story = {
     notificationCount: 0,
     notificationLabel: 'Notifications',
     signUpLabel: 'Sign up',
+    showSignUpButton: false,
   },
 }
 
