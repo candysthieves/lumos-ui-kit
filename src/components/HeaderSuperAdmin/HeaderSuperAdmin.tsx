@@ -6,7 +6,7 @@ import { Button } from '@/components/Button'
 import { Typography } from '@/components/Typography'
 import s from './HeaderSuperAdmin.module.scss'
 
-export type HeaderSuperAdmin = {
+export type HeaderSuperAdminProps = {
   brandName?: string
   brandNameSubtitle?: string
   roleTitle?: string
@@ -46,7 +46,7 @@ export const HeaderSuperAdmin = ({
   showSignUpButton = true,
   linkTag: LinkTag = 'a',
   ...props
-}: HeaderSuperAdmin) => {
+}: HeaderSuperAdminProps) => {
   const notificationAccessibleLabel =
     notificationCount > 0 ? `${notificationLabel}, ${notificationCount} unread` : notificationLabel
 
