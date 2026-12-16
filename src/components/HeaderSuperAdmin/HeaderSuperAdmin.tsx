@@ -6,7 +6,7 @@ import { Button } from '@/components/Button'
 import { Typography } from '@/components/Typography'
 import s from './HeaderSuperAdmin.module.scss'
 
-export type HeaderProps = {
+export type HeaderSuperAdminProps = {
   brandName?: string
   brandNameSubtitle?: string
   roleTitle?: string
@@ -22,6 +22,7 @@ export type HeaderProps = {
   onSignUpClick?: () => void
   signUpLabel?: string
   showNotifications?: boolean
+  showSignUpButton?: boolean
   linkTag?: ActionMenuLinkTag
 } & Omit<ComponentPropsWithoutRef<'header'>, 'children'>
 
@@ -42,9 +43,10 @@ export const HeaderSuperAdmin = ({
   onSignUpClick,
   signUpLabel = 'Sign up',
   showNotifications = true,
+  showSignUpButton = true,
   linkTag: LinkTag = 'a',
   ...props
-}: HeaderProps) => {
+}: HeaderSuperAdminProps) => {
   const notificationAccessibleLabel =
     notificationCount > 0 ? `${notificationLabel}, ${notificationCount} unread` : notificationLabel
 
@@ -98,20 +100,22 @@ export const HeaderSuperAdmin = ({
             <div className={s.authActions}>
               <Button
                 type={'button'}
-                variant={'text'}
+                variant={showSignUpButton ? 'text' : 'primary'}
                 style={{ minWidth: '6.25rem' }}
                 onClick={onLogInClick}
               >
                 {logInLabel}
               </Button>
-              <Button
-                type={'button'}
-                variant={'primary'}
-                style={{ minWidth: '6.25rem' }}
-                onClick={onSignUpClick}
-              >
-                {signUpLabel}
-              </Button>
+              {showSignUpButton && (
+                <Button
+                  type={'button'}
+                  variant={'primary'}
+                  style={{ minWidth: '6.25rem' }}
+                  onClick={onSignUpClick}
+                >
+                  {signUpLabel}
+                </Button>
+              )}
             </div>
           )}
 
